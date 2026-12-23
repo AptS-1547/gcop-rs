@@ -178,7 +178,7 @@ scope_mappings = { "packages/core" = "core", "packages/ui" = "ui" }
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `default_provider` | String | `"claude"` | Default LLM provider to use |
+| `default_provider` | String | `"claude"` | Name of a configured provider. Set to `"openai-response"` to select the Responses API provider shown above. |
 | `fallback_providers` | Array | `[]` | Fallback provider list; automatically tries next when main provider fails |
 | `max_diff_size` | Integer | `102400` | Maximum diff size (bytes) sent to LLM in commit/review/hook non-split flows; larger inputs are truncated |
 | `stream_transport` | Boolean | `true` | Use HTTP SSE with supported providers, including JSON, hooks, split commits, and non-interactive flows that buffer the final response; set `false` only for endpoints that reject SSE |
@@ -191,7 +191,7 @@ Each provider under `[llm.providers.<name>]` supports:
 |--------|------|----------|-------------|
 | `api_style` | String | No | API style: `"claude"`, `"openai"`, `"openai-response"`, `"ollama"`, or `"gemini"` (defaults to provider name if not set) |
 | `api_key` | String | Yes* | API key used when a provider is instantiated or validated (*not required for Ollama) |
-| `endpoint` | String | No | Custom endpoint/base URL. Claude/OpenAI/Ollama accept either a base URL or a full request path; Gemini expects a base URL because gcop-rs derives the final request path from `model` |
+| `endpoint` | String | No | Custom endpoint/base URL. Claude, OpenAI Chat Completions, OpenAI Responses, and Ollama accept a base URL or a full request URL. For Responses, the request path is `/v1/responses`. Gemini expects a base URL because gcop-rs derives the request path from `model`. |
 | `model` | String | Yes | Model name |
 | `temperature` | Float | No | Temperature (0.0-2.0). Claude/OpenAI/Gemini-style defaults to 0.3; Ollama uses provider default when omitted |
 | `max_tokens` | Integer | No | Max response tokens. Claude-style defaults to 2000; OpenAI-style sends only if set; Ollama currently ignores this field |

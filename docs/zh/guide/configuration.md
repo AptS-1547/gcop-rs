@@ -178,7 +178,7 @@ scope_mappings = { "packages/core" = "core", "packages/ui" = "ui" }
 
 | 选项 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `default_provider` | String | `"claude"` | 默认使用的 LLM provider |
+| `default_provider` | String | `"claude"` | 已配置的 provider 名称。设为 `"openai-response"` 即可使用上例中的 Responses API provider。 |
 | `fallback_providers` | Array | `[]` | 备用 provider 列表，主 provider 失败时自动切换 |
 | `max_diff_size` | Integer | `102400` | 在 commit/review/hook 的非 split 流程中发送给 LLM 的最大 diff 大小（字节）；超出时会截断 |
 | `stream_transport` | Boolean | `true` | 对支持的 provider 使用 HTTP SSE；JSON、hook、拆分提交和非交互流程也会收集最终文本。仅在端点拒绝 SSE 时设为 `false` |
@@ -191,7 +191,7 @@ scope_mappings = { "packages/core" = "core", "packages/ui" = "ui" }
 |------|------|------|------|
 | `api_style` | String | 否 | API 风格：`"claude"`、`"openai"`、`"openai-response"`、`"ollama"` 或 `"gemini"`（未设置时默认使用 provider 名称） |
 | `api_key` | String | 是* | 在实例化或验证 provider 时使用的 API key（*Ollama 不需要） |
-| `endpoint` | String | 否 | 自定义端点或基础 URL。Claude/OpenAI/Ollama 可填写基础 URL 或完整请求路径；Gemini 需要填写基础 URL，因为 gcop-rs 会基于 `model` 自动拼接最终请求路径 |
+| `endpoint` | String | 否 | 自定义端点或基础 URL。Claude、OpenAI Chat Completions、OpenAI Responses 和 Ollama 可填写基础 URL 或完整请求 URL。Responses 的请求路径是 `/v1/responses`。Gemini 需要填写基础 URL，gcop-rs 会根据 `model` 拼接请求路径。 |
 | `model` | String | 是 | 模型名称 |
 | `temperature` | Float | 否 | 温度参数（0.0-2.0）。Claude/OpenAI/Gemini 风格默认 0.3；Ollama 未设置时使用模型默认值 |
 | `max_tokens` | Integer | 否 | 最大响应 token 数。Claude 风格默认 2000；OpenAI 风格仅在设置时发送；Ollama 当前会忽略该字段 |

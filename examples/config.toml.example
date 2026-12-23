@@ -6,7 +6,7 @@
 
 # --- LLM ---
 [llm]
-# Options: "claude" | "openai" | "ollama" | "gemini"
+# Name of a configured provider, e.g. "claude", "openai", "openai-response", "ollama", or "gemini".
 default_provider = "claude"
 # Use SSE for supported providers even when the response is buffered (JSON, hooks, split commits).
 # SSE accepts optional field spaces, LF/CRLF/CR, and multiline data from compatible gateways.
@@ -24,12 +24,13 @@ model = "claude-sonnet-4-5-20250929"
 # api_key = "sk-your-openai-key-here"
 # model = "gpt-4o-mini"
 # strip_thinking = true      # optional: remove <thinking>...</thinking> / <think>...</think> blocks
-#
+
 # OpenAI Responses API
+# Uncomment this block and set default_provider = "openai-response" to use it by default.
 # [llm.providers.openai-response]
 # api_style = "openai-response"
 # api_key = "sk-your-openai-key-here"
-# endpoint = "https://api.openai.com"
+# endpoint = "https://api.openai.com"  # optional: base URL or full /v1/responses URL
 # model = "gpt-4o-mini"
 
 # Ollama (local, requires `ollama serve` running)
