@@ -13,6 +13,12 @@
 # model = "gpt-4o"
 # ⚠ Do NOT put api_key here — use env vars or user-level config
 
+# To use OpenAI Responses by default, set default_provider = "openai-response" in [llm] above.
+# [llm.providers.openai-response]
+# api_style = "openai-response"
+# model = "gpt-4o-mini"
+# endpoint = "https://api.openai.com"  # optional: base URL or full /v1/responses URL
+
 # --- Commit ---
 # [commit]
 # custom_prompt = ""

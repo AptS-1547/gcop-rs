@@ -6,7 +6,7 @@
 
 # --- LLM 配置 ---
 [llm]
-# 可选: "claude" | "openai" | "ollama" | "gemini"
+# 填写已配置的 provider 名称，例如 "claude"、"openai"、"openai-response"、"ollama" 或 "gemini"。
 default_provider = "claude"
 # 对支持的 provider 使用 SSE，即使 JSON、hook、拆分提交等流程只收集最终文本。
 # 仅在端点拒绝 SSE 时设为 false。
@@ -24,12 +24,13 @@ model = "claude-sonnet-4-5-20250929"
 # api_key = "sk-your-openai-key-here"
 # model = "gpt-4o-mini"
 # strip_thinking = true      # 可选：移除 <thinking>...</thinking> / <think>...</think> 块
-#
+
 # OpenAI Responses API
+# 取消下方配置的注释，并设置 default_provider = "openai-response" 即可默认使用。
 # [llm.providers.openai-response]
 # api_style = "openai-response"
 # api_key = "sk-your-openai-key-here"
-# endpoint = "https://api.openai.com"
+# endpoint = "https://api.openai.com"  # 可选：基础 URL 或完整的 /v1/responses URL
 # model = "gpt-4o-mini"
 
 # Ollama（本地部署，需先运行 ollama serve）
